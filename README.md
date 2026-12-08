@@ -73,4 +73,5 @@ Some of the files used include:
 
 ## License
 
-This project is open source. See the LICENSE file for details.
+This project is licensed under the MIT License.
+See the LICENSE file for details.
