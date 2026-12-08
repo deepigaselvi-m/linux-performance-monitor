@@ -15,8 +15,8 @@ void display_cpu_info(){
         return;
     }
 
-    while(fgets(buffer,sizeof(buffer),fp)!=NULL){
-         if (strstr(buffer, "processor") != NULL) {
+    while(fgets(buffer,sizeof(buffer),fp)!=NULL) {
+        if (strstr(buffer, "processor") != NULL) {
             cpu_count++;
         }
 
