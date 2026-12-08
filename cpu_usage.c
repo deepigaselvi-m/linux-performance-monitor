@@ -9,8 +9,7 @@ void display_cpu_usage() {
     unsigned long long idle_1, idle_2;
     unsigned long long total_difference, idle_difference;
     double cpu_usage;
-
-    // First reading
+    
     fp = fopen("/proc/stat", "r");
 
     if (fp == NULL) {
@@ -26,10 +25,8 @@ void display_cpu_usage() {
     total1 = user + nice + system + idle;
     idle_1 = idle;
 
-    // Wait one second
     sleep(1);
 
-    // Second reading
     fp = fopen("/proc/stat", "r");
 
     if (fp == NULL) {
