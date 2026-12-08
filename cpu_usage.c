@@ -1,62 +1,40 @@
 #include <stdio.h>
 #include <unistd.h>
+#include "monitor.h"
 
-void display_cpu_usage() {
-    FILE *fp;
-    unsigned long long user, nice, system, idle;
-    unsigned long long user2, nice2, system2, idle2;
+void display_cpu_usage(void) {
+
     unsigned long long total1, total2;
-    unsigned long long idle_1, idle_2;
-    unsigned long long total_difference, idle_difference;
-    double cpu_usage;
-    
-    fp = fopen("/proc/stat", "r");
+    unsigned long long idle1, idle2;
 
-    if (fp == NULL) {
-        printf("Unable to read CPU statistics.\n");
+    unsigned long long total_difference;
+    unsigned long long idle_difference;
+
+    double cpu_usage;
+
+    if (!read_cpu_times(&total1, &idle1)) {
+        printf("Unable to get first CPU reading.\n");
         return;
     }
-
-    fscanf(fp, "cpu %llu %llu %llu %llu",
-           &user, &nice, &system, &idle);
-
-    fclose(fp);
-
-    total1 = user + nice + system + idle;
-    idle_1 = idle;
 
     sleep(1);
 
-    fp = fopen("/proc/stat", "r");
-
-    if (fp == NULL) {
-        printf("Unable to read CPU statistics.\n");
+    if (!read_cpu_times(&total2, &idle2)) {
+        printf("Unable to get second CPU reading.\n");
         return;
     }
 
-    fscanf(fp, "cpu %llu %llu %llu %llu",
-           &user2, &nice2, &system2, &idle2);
-
-    fclose(fp);
-
-    total2 = user2 + nice2 + system2 + idle2;
-    idle_2 = idle2;
-
     total_difference = total2 - total1;
-    idle_difference = idle_2 - idle_1;
+    idle_difference = idle2 - idle1;
 
     if (total_difference == 0) {
         printf("Unable to calculate CPU usage.\n");
         return;
     }
 
-    cpu_usage = ((double)(total_difference - idle_difference)
-                 / total_difference) * 100.0;
+    cpu_usage = 100.0 *
+        (total_difference - idle_difference) / total_difference;
 
+    printf("\n===== CPU USAGE =====\n");
     printf("CPU Usage: %.2f%%\n", cpu_usage);
-}
-
-int main(){
-    display_cpu_usage();
-    return 0;
 }
