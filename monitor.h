@@ -10,4 +10,8 @@ int read_cpu_times(unsigned long long *total,
 
 void display_memory_usage(void);
 
+void display_system_uptime(void);
+void display_processes(void);
+void live_monitor(void);
+
 #endif

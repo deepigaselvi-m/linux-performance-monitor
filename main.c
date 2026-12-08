@@ -5,15 +5,17 @@ int main(void) {
 
     int choice;
 
-    printf("\n");
-    printf("=================================\n");
-    printf("      LINUX SYSTEM MONITOR       \n");
+    printf("\n=================================\n");
+    printf("       LINUX SYSTEM MONITOR      \n");
     printf("=================================\n");
 
     printf("\n1. CPU Information\n");
     printf("2. CPU Usage\n");
     printf("3. Memory Usage\n");
-    printf("4. Exit\n");
+    printf("4. System Uptime\n");
+    printf("5. Process Monitoring\n");
+    printf("6. Live Monitoring\n");
+    printf("7. Exit\n");
 
     printf("\nEnter your choice: ");
 
@@ -37,6 +39,18 @@ int main(void) {
             break;
 
         case 4:
+            display_system_uptime();
+            break;
+
+        case 5:
+            display_processes();
+            break;
+
+        case 6:
+            live_monitor();
+            break;
+
+        case 7:
             printf("Exiting System Monitor.\n");
             break;
 
